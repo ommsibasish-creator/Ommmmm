@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Plaza Mall</title>
+    <style>
+        /* --- Global Styles & Resets --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav .logo span {
+            color: #ff4757;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding-bottom: 5px;
+        }
+
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        /* --- Single Page Navigation Logic --- */
+        /* Hide all pages by default */
+        .page {
+            display: none;
+        }
+
+        /* Show the page that matches the URL hash target */
+        /* If no hash is selected, show the home page default */
+        #home-page:target,
+        #stores-page:target,
+        #deals-page:target,
+        #contact-page:target {
+            display: block;
+        }
+
+        /* Standard fallback: if no hash is present in the URL, default to showing Home */
+        #home-page {
+            display: block;
+        }
+        :target ~ #home-page {
+            display: none;
+        }
+        #home-page:target {
+            display: block !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1567401373180-af1418569c4b?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff4757;
+            color: #fff;
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e84118;
+        }
+
+        /* --- Layout Containers --- */
+        .container {
+            max-width: 1200px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #ff4757;
+            margin: 10px auto 0;
+        }
+
+        /* --- Grid & Card Items --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff4757;
+            color: #fff;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            border-radius: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Contact Page Form Layout --- */
+        .info-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #aaa;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home-page" class="logo">Grand<span>Plaza</span></a>
+            <ul>
+                <li><a href="#home-page">Home</a></li>
+                <li><a href="#stores-page">Stores</a></li>
+                <li><a href="#deals-page">Deals</a></li>
+                <li><a href="#contact-page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home-page" class="page">
+        <section class="hero">
+            <h1>Welcome to Grand Plaza Mall</h1>
+            <p>Discover premier shopping, fine dining, and live events.</p>
+            <a href="#stores-page" class="btn">Explore Stores</a>
+        </section>
+
+        <main class="container">
+            <h2 class="section-title">Mall Highlights</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="card-content">
+                        <h3>200+ Premium Brands</h3>
+                        <p>From luxury fashion houses to everyday retail outlets.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="card-content">
+                        <h3>International Food Court</h3>
+                        <p>Enjoy incredible cuisines curated by world-class chefs.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="stores-page" class="page">
+        <main class="container">
+            <h2 class="section-title">Store Directory</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="badge">Fashion</span>
+                        <h3>Vogue Apparel</h3>
+                        <p>Location: Level 1, Shop 104</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="badge">Electronics</span>
+                        <h3>TechWorld</h3>
+                        <p>Location: Level 2, Shop 215</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="badge">Dining</span>
+                        <h3>The Bistro Cafe</h3>
+                        <p>Location: Ground Floor, Shop 12</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="deals-page" class="page">
+        <main class="container">
+            <h2 class="section-title">Current Offers & Deals</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="badge" style="background:#4cd137;">50% OFF</span>
+                        <h3>End of Season Clearance</h3>
+                        <p>Available across all clothing brands this weekend only.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <span class="badge" style="background:#eccc68; color:#333;">Event</span>
+                        <h3>Live Concert Night</h3>
+                        <p>Join us at the Central Courtyard this Saturday starting at 6:00 PM.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="contact-page" class="page">
+        <main class="container">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="info-wrapper">
+                <div>
+                    <h3>Information Desk</h3>
+                    <p style="margin-top: 1rem;"><strong>Address:</strong> 123 Shopping Blvd, Downtown</p>
+                    <p><strong>Hours:</strong> Mon - Sun: 10:00 AM - 10:00 PM</p>
+                    <p><strong>Support Phone:</strong> +1 (555) 019-2834</p>
+                </div>
+                <div>
+                    <h3>Send Us a Message</h3>
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message submitted successfully!');">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea rows="4" placeholder="How can we help you?" required></textarea>
+                        <button type="submit" class="btn" style="border:none; width:100%; cursor:pointer;">Send</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Grand Plaza Mall. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
